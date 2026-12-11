@@ -4,6 +4,7 @@ import { pureIndexBarrel } from './rules/pure-index-barrel.js';
 import { requireJsdoc } from './rules/require-jsdoc.js';
 import { requireVariableJsdoc } from './rules/require-variable-jsdoc.js';
 import { roleFileShape } from './rules/role-file-shape.js';
+import { strictColocation } from './rules/strict-colocation/index.js';
 
 import type { Rule } from 'eslint';
 
@@ -24,6 +25,7 @@ export const rules: Record<string, Rule.RuleModule> = {
   'require-jsdoc': requireJsdoc,
   'require-variable-jsdoc': requireVariableJsdoc,
   'role-file-shape': roleFileShape,
+  'strict-colocation': strictColocation,
 };
 
 // `meta` and `rules` are also exported by name above, because react-doctor

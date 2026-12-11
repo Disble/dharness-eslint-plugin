@@ -17,6 +17,7 @@ wanted rules of its own.
 | `dharness/require-jsdoc` | A top-level declaration with no JSDoc above it |
 | `dharness/require-variable-jsdoc` | A top-level variable with no JSDoc immediately above it |
 | `dharness/role-file-shape` | A role file declaring something its name does not promise — a `.types.ts` holding a function |
+| `dharness/strict-colocation` | A main module holding anything but its exported functions — an interface, a type alias, a root-level constant, a helper or a Zod import |
 | `dharness/folder-ownership` | A module split into role files without moving into a folder of its own with an `index.ts` |
 | `dharness/pure-index-barrel` | An `index.ts` that does anything but re-export from its siblings |
 
@@ -24,8 +25,15 @@ wanted rules of its own.
 variables belong to the second, everything else to the first — so no declaration
 is ever reported twice.
 
-`role-file-shape`, `folder-ownership` and `pure-index-barrel` guard their own
-scope: they return early on files they do not judge. That is deliberate. Under
+`strict-colocation` is what makes a split happen; `role-file-shape` judges it
+once it has. Without the first, a module under the line ceiling can mix types,
+constants, helpers and its function, and every other rule here passes it. A
+main module is any `.ts` or `.tsx` file that is not a test, an invalid fixture,
+an `index.ts`, a declaration file or a role file.
+
+`role-file-shape`, `strict-colocation`, `folder-ownership` and
+`pure-index-barrel` guard their own scope: they return early on files they do
+not judge. That is deliberate. Under
 react-doctor a rule's configuration is a severity and nothing else, so a rule
 that relies on a glob to be pointed at the right files would report every file
 in the project.
