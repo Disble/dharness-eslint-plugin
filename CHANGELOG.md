@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.5.0](https://github.com/Disble/dharness-eslint-plugin/compare/dharness-eslint-plugin-v0.4.0...dharness-eslint-plugin-v0.5.0) (2026-12-11)
+
+
+### Features
+
+* **rules:** port strict-colocation from dlinter ([#6](https://github.com/Disble/dharness-eslint-plugin/issues/6)) ([02d2a57](https://github.com/Disble/dharness-eslint-plugin/commit/02d2a57631a0fe9788ffbcb2ea7e9d5c2899d93f))
+
 ## [0.4.0](https://github.com/Disble/dharness-eslint-plugin/compare/dharness-eslint-plugin-v0.3.0...dharness-eslint-plugin-v0.4.0) (2026-10-12)
 
 
